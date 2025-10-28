@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+  <title>Visor 3D Anaglifo - Daniel Rodríguez Del Valle</title>
+  <link rel="stylesheet" href="css/main.css">
+
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #0a0a0a 60%, #000000 100%);
+      color: #e0f7ff;
+      font-family: 'Poppins', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100vh;
+    }
+
+    /* 🔹 Header */
+    header {
+      width: 100%;
+      text-align: center;
+      padding: 12px 0;
+      background: rgba(0, 0, 0, 0.7);
+      color: #00ffff;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 10px rgba(0, 255, 255, 0.3);
+      z-index: 10;
+    }
+
+    /* 🖼️ Contenedor del escenario 3D */
+    #viewer-container {
+      position: relative;
+      width: 85vw;   /* ancho del contenedor (85% del viewport) */
+      height: 65vh;  /* altura (65% del viewport) */
+      margin: 20px auto;
+      border-radius: 16px;
+      border: 3px solid rgba(0, 255, 255, 0.4);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+      background: radial-gradient(circle at center, #050505 40%, #000000 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Canvas dentro del contenedor */
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 16px;
+    }
+
+    /* Texto informativo dentro del container */
+    #info {
+      position: absolute;
+      top: 10px;
+      width: 100%;
+      text-align: center;
+      color: #b3f5ff;
+      font-size: 0.9rem;
+      z-index: 5;
+      text-shadow: 0 0 5px #00ffff;
+    }
+
+    /* 🔹 Footer */
+    footer {
+      width: 100%;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.7);
+      color: #ffffff;
+      font-size: 0.95rem;
+      padding: 8px 0;
+      border-top: 1px solid rgba(0, 255, 255, 0.4);
+      text-shadow: 0 0 5px #00ffff;
+      letter-spacing: 0.5px;
+    }
+
+    a {
+      color: #00ffff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🔺 Header -->
+  <header>
+    🌌 Visor 3D Anaglifo Estereoscópico
+  </header>
+
+  <!-- 🖼️ Contenedor del escenario -->
+  <div id="viewer-container">
+    <div id="info">
+      <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> - Efecto Anaglifo 3D<br/>
+      Skybox by <a href="https://www.pauldebevec.com/" target="_blank" rel="noopener">Paul Debevec</a>
+    </div>
+  </div>
+
+  <!-- 📦 Import Map para Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./build/three.module.js",
+        "three/addons/": "./jsm/"
+      }
+    }
+  </script>
+
+  <!-- 🧠 Script principal -->
+  <script type="module" src="js/main.js"></script>
+
+  <!-- 🔻 Footer -->
+  <footer>
+    👨‍💻 Programador: <strong>Daniel Rodríguez Del Valle</strong>
+  </footer>
+</body>
+</html>
